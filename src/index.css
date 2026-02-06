@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@plugin "tailwindcss-animate";
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+
+  --radius: 0.625rem;
+
+  /* Palette: #452829 (Dark), #57595D (Grey), #E8D1C5 (Beige), #F3E8DF (Light) */
+
+  --background: #F3E8DF;
+  --foreground: #452829;
+
+  --card: #FFFFFF;
+  --card-foreground: #452829;
+
+  --popover: #FFFFFF;
+  --popover-foreground: #452829;
+
+  --primary: #452829;
+  --primary-foreground: #F3E8DF;
+
+  --secondary: #E8D1C5;
+  --secondary-foreground: #452829;
+
+  --muted: #E8D1C5;
+  --muted-foreground: #57595D;
+
+  --accent: #E8D1C5;
+  --accent-foreground: #452829;
+
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: #ffffff;
+
+  --border: #D7BCAD;
+  /* Slightly darker than E8D1C5 for visibility */
+  --input: #D7BCAD;
+  --ring: #452829;
+
+  --chart-1: #452829;
+  --chart-2: #57595D;
+  --chart-3: #E8D1C5;
+  --chart-4: #F3E8DF;
+  --chart-5: #A38F85;
+
+  --sidebar: #F3E8DF;
+  --sidebar-foreground: #452829;
+  --sidebar-primary: #452829;
+  --sidebar-primary-foreground: #F3E8DF;
+  --sidebar-accent: #E8D1C5;
+  --sidebar-accent-foreground: #452829;
+  --sidebar-border: #D7BCAD;
+  --sidebar-ring: #452829;
+}
+
+.dark {
+  /* Dark mode mapping (Inverted / Adjusted logic) */
+  --background: #1a1a1a;
+  --foreground: #F3E8DF;
+
+  --card: #2a2a2a;
+  --card-foreground: #F3E8DF;
+
+  --popover: #2a2a2a;
+  --popover-foreground: #F3E8DF;
+
+  --primary: #E8D1C5;
+  --primary-foreground: #452829;
+
+  --secondary: #57595D;
+  --secondary-foreground: #E8D1C5;
+
+  --muted: #57595D;
+  --muted-foreground: #E8D1C5;
+
+  --accent: #57595D;
+  --accent-foreground: #F3E8DF;
+
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: #ffffff;
+
+  --border: #57595D;
+  --input: #57595D;
+  --ring: #E8D1C5;
+
+  --chart-1: #E8D1C5;
+  --chart-2: #F3E8DF;
+  --chart-3: #57595D;
+  --chart-4: #452829;
+  --chart-5: #A38F85;
+
+  --sidebar: #2a2a2a;
+  --sidebar-foreground: #F3E8DF;
+  --sidebar-primary: #E8D1C5;
+  --sidebar-primary-foreground: #452829;
+  --sidebar-accent: #57595D;
+  --sidebar-accent-foreground: #E8D1C5;
+  --sidebar-border: #57595D;
+  --sidebar-ring: #E8D1C5;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
